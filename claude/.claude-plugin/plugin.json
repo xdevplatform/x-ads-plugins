@@ -1,0 +1,26 @@
+{
+  "name": "x-ads",
+  "displayName": "X Ads",
+  "version": "1.0.0",
+  "description": "Manage X ad campaigns, create ads, set up conversion tracking, and pull performance stats from Claude through X's official hosted X Ads MCP server.",
+  "author": {
+    "name": "X",
+    "url": "https://ads.x.com"
+  },
+  "homepage": "https://docs.x.com/x-ads-api",
+  "license": "Apache-2.0",
+  "keywords": [
+    "x",
+    "twitter",
+    "ads",
+    "advertising",
+    "campaigns",
+    "conversions",
+    "analytics"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.x.com/x-ads-api",
+  "supportUrl": "https://docs.x.com/support",
+  "privacyPolicyUrl": "https://x.com/en/privacy",
+  "termsOfServiceUrl": "https://x.com/en/tos"
+}

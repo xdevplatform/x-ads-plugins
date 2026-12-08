@@ -1,0 +1,45 @@
+---
+name: x-ads
+description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, ad performance or spend, or wants to create, pause, or launch an ad on X.
+---
+
+# X Ads
+
+The X Ads connector (`https://ads-api.x.com/mcp`) works on the ads accounts the signed-in X user can access.
+
+## How X ads are organized
+
+An ads account holds campaigns. A campaign holds line items (ad groups). A line item holds promoted posts (the ads) and targeting criteria.
+
+## Always start here
+
+1. Call `list_ads_accounts`. Almost every other tool needs an `account_id` from it. If the user has several accounts, ask which one.
+2. Get other IDs from the matching list or create tool (`list_campaigns`, `list_line_items`, `list_promoted_posts`, `list_funding_instruments`, `list_account_posts`).
+
+## Build a new ad, in this order
+
+1. `list_funding_instruments` to pick how the campaign is paid for.
+2. `create_campaign`.
+3. `create_line_item`. Budgets and bids are in micros of the account currency (50000000 = 50.00).
+4. `add_targeting_criterion`, or `batch_targeting_criteria` for more than a few criteria (up to 500 in one call). Location and interest targeting take IDs, not names: look them up with `search_targeting_locations` and `search_targeting_interests`.
+5. `promote_post` with a post from `list_account_posts`, or a new one from `create_ad_post`.
+
+To use images from the user's device (JPG, PNG or WEBP, up to 5 MB), call `open_media_upload_box`, or `media_upload` with `media_category` `tweet_image` if you can read the file. Then call `create_media_library_item` with each returned key and pass the keys in `media_keys` on `create_ad_post`. Video upload is not supported here: the user uploads video in X Ads Manager, then you find it with `list_media_library`.
+
+## Spending money
+
+Campaigns and line items always start as a draft and don't serve or spend. To see drafts, pass `with_draft=true` to `list_campaigns` or `list_line_items`. Only `activate_campaign` and `activate_line_item` make them spend real money. Before calling either, summarize the budget, schedule, and targeting and get the user's explicit confirmation.
+
+To pause something that is running, set `entity_status` to `PAUSED` with `update_campaign` or `update_line_item`. To pause or remove a single ad, call `delete_promoted_post`; calling `promote_post` again with the same line item and post resumes it.
+
+## Conversion campaigns
+
+For campaigns meant to drive sales or leads, a working X pixel (web event tag) is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. Check `list_web_event_tags` and offer `create_web_event_tag` if the account has none.
+
+## Performance
+
+`get_account_stats` covers at most 7 days per call; for a longer range, make one call per 7 days and combine them. It supports `segmentation_type` (AGE, GENDER, PLATFORMS, LOCATIONS, METROS, REGIONS, CONVERSION_TAGS). REGIONS and METROS need a `country` ID from `search_targeting_locations` with `location_type=COUNTRIES` (US is `96683cc9126741d1`). Prefer `granularity` TOTAL or DAY for segmented calls. Use `get_campaign_reach` for reach and frequency, and `get_active_entities` to find what changed or served in a period.
+
+## When something fails
+
+If the user's request needs a tool or parameter that doesn't exist, an unexpected server error occurs, or the same tool fails twice, call `submit_mcp_feedback` with a short description. Never include secrets, tokens, or personal data in feedback.

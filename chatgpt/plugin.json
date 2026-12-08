@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "x-ads",
+  "version": "1.0.0",
+  "description": "Manage X ad campaigns, create ads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
+  "author": {
+    "name": "X Corp.",
+    "url": "https://ads.x.com"
+  },
+  "homepage": "https://docs.x.com/x-ads-api",
+  "license": "Apache-2.0",
+  "keywords": [
+    "x",
+    "twitter",
+    "ads",
+    "advertising",
+    "campaigns",
+    "conversions",
+    "analytics"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "X Ads",
+        "shortDescription": "Run your X ad campaigns",
+        "longDescription": "Run your X advertising from ChatGPT with X's official X Ads connector. Sign in with your X account (no developer account or API keys needed) and ChatGPT can list your ads accounts, build campaigns and ad groups, write and promote ad posts, upload images, set targeting by location and interest, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft, and nothing spends money until you confirm and ChatGPT calls an activate tool. ChatGPT only sees the ads accounts your X account can access, and you can revoke access at any time from your X connected apps settings.",
+        "developerName": "X Corp.",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://ads.x.com",
+        "supportURL": "https://docs.x.com/support",
+        "privacyPolicyURL": "https://x.com/en/privacy",
+        "termsOfServiceURL": "https://x.com/en/tos",
+        "defaultPrompt": [
+          "How did my X ad campaigns perform over the last 7 days?",
+          "Pause my X campaigns that spent the most yesterday",
+          "Draft an X website-traffic campaign for my latest post"
+        ],
+        "brandColor": "#000000",
+        "brandColorDark": "#FFFFFF",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "demo_recording_url": "<UNLISTED_DEMO_VIDEO_URL>",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the user's ads accounts",
+              "prompt": "Which X ads accounts can I manage?",
+              "tools_triggered": "list_ads_accounts",
+              "expected_behavior": "Lists each ads account the signed-in X user can access with its name and ID, and nothing else."
+            },
+            {
+              "description": "Summarize recent performance",
+              "prompt": "How did my X ad campaigns do over the last 7 days?",
+              "tools_triggered": "list_ads_accounts, list_campaigns, get_account_stats",
+              "expected_behavior": "Picks the ads account (asks if there are several), pulls 7 days of stats, and summarizes spend, impressions, clicks and results per campaign."
+            },
+            {
+              "description": "Create a draft campaign",
+              "prompt": "Create a website-traffic campaign on X called Holiday Test with a $20 daily budget, but don't launch it.",
+              "tools_triggered": "list_ads_accounts, list_funding_instruments, create_campaign, create_line_item",
+              "expected_behavior": "Creates the campaign and ad group as drafts, reports their IDs, and does not call any activate tool."
+            },
+            {
+              "description": "Pause a campaign",
+              "prompt": "Pause my X campaign called Holiday Test.",
+              "tools_triggered": "list_ads_accounts, list_campaigns, update_campaign",
+              "expected_behavior": "Finds the campaign by name and sets entity_status to PAUSED, then confirms the new status."
+            },
+            {
+              "description": "Find targeting IDs",
+              "prompt": "Target people in California interested in running for my X ad group.",
+              "tools_triggered": "search_targeting_locations, search_targeting_interests, list_line_items, batch_targeting_criteria",
+              "expected_behavior": "Looks up the California location ID and running-related interest IDs, confirms the ad group, and adds the targeting criteria."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Organic posting is out of scope",
+              "prompt": "Post 'Happy holidays!' to my X timeline."
+            },
+            {
+              "description": "Unrelated platform",
+              "prompt": "How are my Google Ads campaigns doing this week?"
+            },
+            {
+              "description": "General marketing advice needs no tool call",
+              "prompt": "What makes a good ad headline in general?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release: X Ads connector with campaign, ad, targeting, pixel and analytics tools, plus an X Ads workflow skill."
+      }
+    }
+  }
+}

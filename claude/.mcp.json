@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "x-ads": {
+      "type": "http",
+      "url": "https://ads-api.x.com/mcp",
+      "oauth": {
+        "clientId": "UVBnMUZWVXFrRUM3TlRFWi1QY0s6MTpjaQ",
+        "callbackPort": 8080
+      }
+    }
+  }
+}
