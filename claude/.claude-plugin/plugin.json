@@ -1,11 +1,11 @@
 {
   "name": "x-ads",
   "displayName": "X Ads",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage X ad campaigns, create ads, set up conversion tracking, and pull performance stats from Claude through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X",
-    "url": "https://ads.x.com"
+    "url": "https://x.com"
   },
   "homepage": "https://docs.x.com/x-ads-api",
   "license": "Apache-2.0",

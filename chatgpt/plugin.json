@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "x-ads",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage X ad campaigns, create ads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X Corp.",
-    "url": "https://ads.x.com"
+    "url": "https://x.com"
   },
   "homepage": "https://docs.x.com/x-ads-api",
   "license": "Apache-2.0",
@@ -18,8 +18,6 @@
     "conversions",
     "analytics"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./mcp.json",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -32,7 +30,7 @@
           "Read",
           "Write"
         ],
-        "websiteURL": "https://ads.x.com",
+        "websiteURL": "https://docs.x.com/x-ads-api",
         "supportURL": "https://docs.x.com/support",
         "privacyPolicyURL": "https://x.com/en/privacy",
         "termsOfServiceURL": "https://x.com/en/tos",
@@ -52,31 +50,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "List the user's ads accounts",
+              "description": "Which X ads accounts can I manage?",
               "prompt": "Which X ads accounts can I manage?",
               "tools_triggered": "list_ads_accounts",
               "expected_behavior": "Lists each ads account the signed-in X user can access with its name and ID, and nothing else."
             },
             {
-              "description": "Summarize recent performance",
+              "description": "How did my X ad campaigns do over the last 7 days?",
               "prompt": "How did my X ad campaigns do over the last 7 days?",
               "tools_triggered": "list_ads_accounts, list_campaigns, get_account_stats",
               "expected_behavior": "Picks the ads account (asks if there are several), pulls 7 days of stats, and summarizes spend, impressions, clicks and results per campaign."
             },
             {
-              "description": "Create a draft campaign",
+              "description": "Create a website-traffic campaign on X called Holiday Test with a $20 daily budget, but don't launch it.",
               "prompt": "Create a website-traffic campaign on X called Holiday Test with a $20 daily budget, but don't launch it.",
               "tools_triggered": "list_ads_accounts, list_funding_instruments, create_campaign, create_line_item",
               "expected_behavior": "Creates the campaign and ad group as drafts, reports their IDs, and does not call any activate tool."
             },
             {
-              "description": "Pause a campaign",
+              "description": "Pause my X campaign called Holiday Test.",
               "prompt": "Pause my X campaign called Holiday Test.",
               "tools_triggered": "list_ads_accounts, list_campaigns, update_campaign",
               "expected_behavior": "Finds the campaign by name and sets entity_status to PAUSED, then confirms the new status."
             },
             {
-              "description": "Find targeting IDs",
+              "description": "Target people in California interested in running for my X ad group.",
               "prompt": "Target people in California interested in running for my X ad group.",
               "tools_triggered": "search_targeting_locations, search_targeting_interests, list_line_items, batch_targeting_criteria",
               "expected_behavior": "Looks up the California location ID and running-related interest IDs, confirms the ad group, and adds the targeting criteria."
@@ -84,15 +82,15 @@
           ],
           "negative": [
             {
-              "description": "Organic posting is out of scope",
+              "description": "Post 'Happy holidays!' to my X timeline.",
               "prompt": "Post 'Happy holidays!' to my X timeline."
             },
             {
-              "description": "Unrelated platform",
+              "description": "How are my Google Ads campaigns doing this week?",
               "prompt": "How are my Google Ads campaigns doing this week?"
             },
             {
-              "description": "General marketing advice needs no tool call",
+              "description": "What makes a good ad headline in general?",
               "prompt": "What makes a good ad headline in general?"
             }
           ]

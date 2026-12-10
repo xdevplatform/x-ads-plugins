@@ -16,7 +16,7 @@
             "defaultScopes": [
               "ads.read",
               "ads.write",
-              "media.write",
+              "media",
               "offline.access"
             ]
           }

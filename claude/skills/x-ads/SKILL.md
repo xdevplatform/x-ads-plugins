@@ -21,10 +21,10 @@ An ads account holds campaigns. A campaign holds line items (ad groups). A line 
 1. `list_funding_instruments` to pick how the campaign is paid for.
 2. `create_campaign`.
 3. `create_line_item`. Budgets and bids are in micros of the account currency (50000000 = 50.00).
-4. `add_targeting_criterion`, or `batch_targeting_criteria` for more than a few criteria (up to 500 in one call). Location and interest targeting take IDs, not names: look them up with `search_targeting_locations` and `search_targeting_interests`.
+4. `add_targeting_criterion`, or `batch_targeting_criteria` for more than a few criteria (up to 500 in one call). Location and interest targeting take IDs, not names: look them up with `search_targeting_locations` and `search_targeting_interests`. Give every line item a location before activating it: the advertiser's country unless they ask for other places.
 5. `promote_post` with a post from `list_account_posts`, or a new one from `create_ad_post`.
 
-To use images from the user's device (JPG, PNG or WEBP, up to 5 MB), call `open_media_upload_box`, or `media_upload` with `media_category` `tweet_image` if you can read the file. Then call `create_media_library_item` with each returned key and pass the keys in `media_keys` on `create_ad_post`. Video upload is not supported here: the user uploads video in X Ads Manager, then you find it with `list_media_library`.
+To use images (JPG, PNG or WEBP, up to 5 MB) or videos (MP4 or MOV, up to 1 GB) from the user's device, call `open_media_upload_box` with the `account_id`. If you can read an image file yourself, upload it with `upload_ad_image` (`media_category` `tweet_image`). Upload a video in segments with `initialize_ad_video_upload`, `append_media_upload` and `finalize_media_upload`, then poll `get_media_upload_status` until processing succeeds. Then call `create_media_library_item` with each returned key and pass the keys in `media_keys` on `create_ad_post`.
 
 ## Spending money
 
@@ -34,7 +34,7 @@ To pause something that is running, set `entity_status` to `PAUSED` with `update
 
 ## Conversion campaigns
 
-For campaigns meant to drive sales or leads, a working X pixel (web event tag) is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. Check `list_web_event_tags` and offer `create_web_event_tag` if the account has none.
+For campaigns meant to drive sales or leads, a working X pixel is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. To set up or check the pixel, call `get_pixel` and follow its `next_step`; if the account has none, offer `create_pixel`. After the user tests their site, `check_pixel_events` shows whether events arrived.
 
 ## Performance
 
