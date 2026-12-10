@@ -98,6 +98,7 @@
         }
       },
       "publication": {
+        "countries": [],
         "release_notes": "Initial release: X Ads connector with campaign, ad, image and video upload, targeting, pixel and analytics tools, plus an X Ads workflow skill."
       }
     }
