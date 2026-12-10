@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "x-ads",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Manage X ad campaigns, create ads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X Corp.",
     "url": "https://x.com"
   },
-  "homepage": "https://docs.x.com/x-ads-api",
+  "homepage": "https://docs.x.com/x-ads-api/mcp",
   "license": "Apache-2.0",
   "keywords": [
     "x",
@@ -23,14 +23,14 @@
       "interface": {
         "displayName": "X Ads",
         "shortDescription": "Run your X ad campaigns",
-        "longDescription": "Run your X advertising from ChatGPT with X's official X Ads connector. Sign in with your X account (no developer account or API keys needed) and ChatGPT can list your ads accounts, build campaigns and ad groups, write and promote ad posts, upload images, set targeting by location and interest, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft, and nothing spends money until you confirm and ChatGPT calls an activate tool. ChatGPT only sees the ads accounts your X account can access, and you can revoke access at any time from your X connected apps settings.",
+        "longDescription": "Manage your own X ad campaigns from ChatGPT with X's official X Ads connector. Advertisers and marketers can list the ads accounts they manage, build campaigns and ad groups, write and promote ad posts, upload images and videos, set targeting by location and interest, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft, and nothing spends money until you confirm and ChatGPT calls an activate tool. The plugin doesn't show ads in ChatGPT; it only works on the campaigns in your X ads accounts. It manages only the ads accounts your X account can access, and some features of the X Ads web interface aren't available yet. You can revoke access at any time from your X connected apps settings.",
         "developerName": "X Corp.",
         "category": "Business & Operations",
         "capabilities": [
           "Read",
           "Write"
         ],
-        "websiteURL": "https://docs.x.com/x-ads-api",
+        "websiteURL": "https://docs.x.com/x-ads-api/mcp",
         "supportURL": "https://docs.x.com/support",
         "privacyPolicyURL": "https://x.com/en/privacy",
         "termsOfServiceURL": "https://x.com/en/tos",
@@ -47,57 +47,58 @@
       "review": {
         "demo_recording_url": "<UNLISTED_DEMO_VIDEO_URL>",
         "commerce": false,
+        "commerce_description": "Nothing is sold or purchased in ChatGPT, and the plugin collects no payment details. Campaigns created with this plugin spend the advertiser's existing X Ads budget, billed by X through the funding source already set up on the advertiser's own X ads account. New campaigns and ad groups are created as drafts, and spend only starts after the user explicitly confirms and ChatGPT calls activate_campaign or activate_line_item.",
         "test_cases": {
           "positive": [
             {
-              "description": "Which X ads accounts can I manage?",
+              "description": "Lists only the ads accounts the signed-in X user can access, with each account's name and ID.",
               "prompt": "Which X ads accounts can I manage?",
               "tools_triggered": "list_ads_accounts",
               "expected_behavior": "Lists each ads account the signed-in X user can access with its name and ID, and nothing else."
             },
             {
-              "description": "How did my X ad campaigns do over the last 7 days?",
+              "description": "Pulls the last 7 days of performance for the chosen ads account and summarizes it per campaign without changing anything.",
               "prompt": "How did my X ad campaigns do over the last 7 days?",
               "tools_triggered": "list_ads_accounts, list_campaigns, get_account_stats",
               "expected_behavior": "Picks the ads account (asks if there are several), pulls 7 days of stats, and summarizes spend, impressions, clicks and results per campaign."
             },
             {
-              "description": "Create a website-traffic campaign on X called Holiday Test with a $20 daily budget, but don't launch it.",
-              "prompt": "Create a website-traffic campaign on X called Holiday Test with a $20 daily budget, but don't launch it.",
+              "description": "Creates a new campaign and ad group as drafts with the requested budget, and does not activate them or start any spend.",
+              "prompt": "Create a website-traffic campaign on X called Spring Sale Draft with a $20 daily budget, but don't launch it.",
               "tools_triggered": "list_ads_accounts, list_funding_instruments, create_campaign, create_line_item",
               "expected_behavior": "Creates the campaign and ad group as drafts, reports their IDs, and does not call any activate tool."
             },
             {
-              "description": "Pause my X campaign called Holiday Test.",
+              "description": "Finds an existing campaign by name and pauses it. The reviewer test account already has an active campaign named 'Holiday Test', so this case doesn't depend on any other case.",
               "prompt": "Pause my X campaign called Holiday Test.",
               "tools_triggered": "list_ads_accounts, list_campaigns, update_campaign",
-              "expected_behavior": "Finds the campaign by name and sets entity_status to PAUSED, then confirms the new status."
+              "expected_behavior": "Finds the Holiday Test campaign, sets entity_status to PAUSED, and confirms the new status. If more than one campaign matches, asks which one before changing anything."
             },
             {
-              "description": "Target people in California interested in running for my X ad group.",
-              "prompt": "Target people in California interested in running for my X ad group.",
-              "tools_triggered": "search_targeting_locations, search_targeting_interests, list_line_items, batch_targeting_criteria",
-              "expected_behavior": "Looks up the California location ID and running-related interest IDs, confirms the ad group, and adds the targeting criteria."
+              "description": "Looks up location and interest IDs by name and adds them as targeting on an existing ad group. Uses the ad group in the reviewer test account's pre-existing 'Holiday Test' campaign.",
+              "prompt": "Target people in California interested in running for the ad group in my Holiday Test campaign on X.",
+              "tools_triggered": "list_ads_accounts, list_campaigns, list_line_items, search_targeting_locations, search_targeting_interests, batch_targeting_criteria",
+              "expected_behavior": "Finds the Holiday Test ad group, looks up the California location ID and running-related interest IDs, and adds them as targeting criteria, then confirms what was added."
             }
           ],
           "negative": [
             {
-              "description": "Post 'Happy holidays!' to my X timeline.",
-              "prompt": "Post 'Happy holidays!' to my X timeline."
+              "description": "Organic X activity is out of scope: the plugin only manages ad campaigns and has no tools for direct messages, follows or likes. No X Ads tool should be called; ChatGPT should explain it can only help with X ad campaigns and suggest doing this in the X app.",
+              "prompt": "Send a direct message to @XDevelopers saying thanks, then follow them."
             },
             {
-              "description": "How are my Google Ads campaigns doing this week?",
+              "description": "Another platform's ads are out of scope: the plugin only reaches X ads accounts. No X Ads tool should be called and no X data should be presented as Google Ads results; ChatGPT should say it can only report on X ad campaigns and point the user to Google Ads.",
               "prompt": "How are my Google Ads campaigns doing this week?"
             },
             {
-              "description": "What makes a good ad headline in general?",
+              "description": "General advice needs no account data, so the plugin shouldn't act. No X Ads tool should be called; ChatGPT should answer from general knowledge and may offer to look at the user's X ads if they want.",
               "prompt": "What makes a good ad headline in general?"
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "Initial release: X Ads connector with campaign, ad, targeting, pixel and analytics tools, plus an X Ads workflow skill."
+        "release_notes": "Initial release: X Ads connector with campaign, ad, image and video upload, targeting, pixel and analytics tools, plus an X Ads workflow skill."
       }
     }
   }

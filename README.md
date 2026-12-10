@@ -11,7 +11,7 @@ Each folder is self-contained, and the skill text is the same in both.
 
 ## Links
 
-- X Ads API docs: https://docs.x.com/x-ads-api
+- X Ads MCP docs: https://docs.x.com/x-ads-api/mcp
 - X developer support: https://docs.x.com/support
 - OAuth protected resource metadata: https://ads-api.x.com/.well-known/oauth-protected-resource
 

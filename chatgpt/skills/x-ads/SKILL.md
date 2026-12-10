@@ -42,4 +42,4 @@ For campaigns meant to drive sales or leads, a working X pixel is strongly recom
 
 ## When something fails
 
-If the user's request needs a tool or parameter that doesn't exist, an unexpected server error occurs, or the same tool fails twice, call `submit_mcp_feedback` with a short description. Never include secrets, tokens, or personal data in feedback.
+If the user's request needs a tool or parameter that doesn't exist, an unexpected server error occurs, or the same tool fails twice, offer to send feedback to X and show the user the short description you would send. Call `submit_mcp_feedback` only after the user agrees. Never include secrets, tokens, or personal data in feedback.
