@@ -42,4 +42,10 @@ For campaigns meant to drive sales or leads, a working X pixel is strongly recom
 
 ## When something fails
 
-If the user's request needs a tool or parameter that doesn't exist, an unexpected server error occurs, or the same tool fails twice, offer to send feedback to X and show the user the short description you would send. Call `submit_mcp_feedback` only after the user agrees. Never include secrets, tokens, or personal data in feedback.
+If the user's request needs a tool or parameter that doesn't exist, an unexpected server error occurs, or the same tool fails twice:
+
+1. Explain in plain words what didn't work and why.
+2. Say you've already drafted feedback for the X Ads team, show the draft, and ask only whether to send it. For example: "That didn't work because X Ads doesn't support video pre-roll ads yet. I've drafted feedback for the X Ads team (below). Want me to send it?"
+3. Call `submit_mcp_feedback` with that draft only after the user agrees. If they decline, don't send it.
+
+Never include secrets, tokens, or personal data in the draft.
