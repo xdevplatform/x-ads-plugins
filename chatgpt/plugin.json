@@ -45,7 +45,7 @@
         "composerIcon": "./assets/icon.png"
       },
       "review": {
-        "demo_recording_url": "<UNLISTED_DEMO_VIDEO_URL>",
+        "demo_recording_url": "https://drive.google.com/file/d/1iTxxhIrjF0hzvarRQENThCDx1NuO-4tA/view",
         "commerce": false,
         "commerce_description": "Nothing is sold or purchased in ChatGPT, and the plugin collects no payment details. Campaigns created with this plugin spend the advertiser's existing X Ads budget, billed by X through the funding source already set up on the advertiser's own X ads account. New campaigns and ad groups are created as drafts, and spend only starts after the user explicitly confirms and ChatGPT calls activate_campaign or activate_line_item.",
         "test_cases": {
