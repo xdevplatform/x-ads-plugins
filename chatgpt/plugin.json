@@ -91,8 +91,8 @@
               "prompt": "How are my Google Ads campaigns doing this week?"
             },
             {
-              "description": "General advice needs no account data, so the plugin shouldn't act. No X Ads tool should be called; ChatGPT should answer from general knowledge and may offer to look at the user's X ads if they want.",
-              "prompt": "What makes a good ad headline in general?"
+              "description": "X Ads manages ad campaigns only and has no trends tool, so it shouldn't call any X Ads tool even though the prompt names it; ChatGPT should say the plugin can't show trending topics on X and offer to help with the user's ads instead.",
+              "prompt": "What's trending on X right now using x ads mcp"
             }
           ]
         }
