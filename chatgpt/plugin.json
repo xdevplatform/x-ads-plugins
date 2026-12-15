@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "x-ads",
-  "version": "1.0.2",
-  "description": "Manage X ad campaigns, create ads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
+  "version": "1.0.3",
+  "description": "Manage X ad campaigns, create ads, collect leads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X Corp.",
     "url": "https://x.com"
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "X Ads",
         "shortDescription": "Run your X ad campaigns",
-        "longDescription": "Manage your own X ad campaigns from ChatGPT with X's official X Ads connector. Advertisers and marketers can list the ads accounts they manage, build campaigns and ad groups, write and promote ad posts, upload images and videos, set targeting by location and interest, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft, and nothing spends money until you confirm and ChatGPT calls an activate tool. The plugin doesn't show ads in ChatGPT; it only works on the campaigns in your X ads accounts. It manages only the ads accounts your X account can access, and some features of the X Ads web interface aren't available yet. You can revoke access at any time from your X connected apps settings.",
+        "longDescription": "Manage your own X ad campaigns from ChatGPT with X's official X Ads connector. Advertisers and marketers can list the ads accounts they manage, build campaigns and ad groups, write and promote ad posts, upload images and videos, set targeting by location and interest, create lead forms and export the leads they collect, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft, and nothing spends money until you confirm and ChatGPT calls an activate tool. The plugin doesn't show ads in ChatGPT; it only works on the campaigns in your X ads accounts. It manages only the ads accounts your X account can access, and some features of the X Ads web interface aren't available yet. You can revoke access at any time from your X connected apps settings.",
         "developerName": "X Corp.",
         "category": "Business & Operations",
         "capabilities": [
@@ -99,7 +99,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial release: X Ads connector with campaign, ad, image and video upload, targeting, pixel and analytics tools, plus an X Ads workflow skill."
+        "release_notes": "Initial release: X Ads connector with campaign, ad, image and video upload, targeting, lead form, pixel and analytics tools, plus an X Ads workflow skill."
       }
     }
   }

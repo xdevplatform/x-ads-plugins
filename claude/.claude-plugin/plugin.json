@@ -1,8 +1,8 @@
 {
   "name": "x-ads",
   "displayName": "X Ads",
-  "version": "1.0.2",
-  "description": "Manage X ad campaigns, create ads, set up conversion tracking, and pull performance stats from Claude through X's official hosted X Ads MCP server.",
+  "version": "1.0.3",
+  "description": "Manage X ad campaigns, create ads, collect leads, set up conversion tracking, and pull performance stats from Claude through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X Corp.",
     "url": "https://x.com"

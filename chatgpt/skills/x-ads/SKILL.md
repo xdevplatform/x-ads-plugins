@@ -1,6 +1,6 @@
 ---
 name: x-ads
-description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, ad performance or spend, or wants to create, pause, or launch an ad on X.
+description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, lead forms or leads, ad performance or spend, or wants to create, pause, or launch an ad on X.
 ---
 
 # X Ads
@@ -35,6 +35,10 @@ To pause something that is running, set `entity_status` to `PAUSED` with `update
 ## Conversion campaigns
 
 For campaigns meant to drive sales or leads, a working X pixel is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. To set up or check the pixel, call `get_pixel` and follow its `next_step`; if the account has none, offer `create_pixel`. After the user tests their site, `check_pixel_events` shows whether events arrived.
+
+## Lead Gen
+
+For a Lead Gen campaign (people share their contact details in a form on X): `create_lead_form`, then `create_line_item` with `objective=LEADS` and the form's id as `lead_form_id`, then `create_card` with a `LEAD_FORM` destination, `create_ad_post` with the card, and `promote_post`. Lead forms need the X pixel: if `get_pixel` reports none, offer `create_pixel`. To read leads, call `create_leads_export`, poll `get_leads_export`, then `download_leads_export`. Only account administrators can export leads; they are personal data, so share them only with the advertiser and never put them in feedback.
 
 ## Performance
 
