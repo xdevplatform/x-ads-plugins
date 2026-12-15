@@ -16,7 +16,7 @@ An X account with access to at least one X ads account. You can check at ads.x.c
 
 ## Privacy and data handling
 
-When you use the plugin, ChatGPT sends your requests and the details they need to X through `https://ads-api.x.com/mcp`, signed in as your X account. That can include ads account IDs, campaign and ad group settings, budgets, targeting choices, ad post text, and images or videos you choose to upload. The connector can only reach the ads accounts your X account can access, with the permissions you approve: `ads.read`, `ads.write`, `media`, and `offline.access`.
+When you use the plugin, ChatGPT sends your requests and the details they need to X through `https://ads-api.x.com/mcp`, signed in as your X account. That can include ads account IDs, campaign and ad group settings, budgets, targeting choices, ad post text, and images or videos you choose to upload. If you export leads, X returns the contact details people submitted in your lead forms. The connector can only reach the ads accounts your X account can access, with the permissions you approve: `ads.read`, `ads.write`, `media`, and `offline.access`.
 
 The plugin itself stores nothing and sends nothing anywhere except X. X handles the data under the [X Privacy Policy](https://x.com/en/privacy) and the [X Terms of Service](https://x.com/en/tos). You can revoke access at any time from the connected apps section of your X account settings.
 

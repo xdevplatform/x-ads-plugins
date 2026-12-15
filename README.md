@@ -1,6 +1,12 @@
 # x-ads-plugins
 
-One-click X Ads plugins for Claude and ChatGPT, modeled on the [Cursor X Ads plugin](https://github.com/cursor/plugins/tree/main/third_party/x-ads). Both connect to X's hosted X Ads MCP server at `https://ads-api.x.com/mcp`, and users sign in with their X account through a pre-registered public OAuth client (PKCE, no secret). Users don't need their own X developer app.
+One-click X Ads plugins for Claude and ChatGPT, modeled on the [Cursor X Ads plugin](https://github.com/cursor/plugins/tree/main/third_party/x-ads). Both connect to X's hosted X Ads MCP server at `https://ads-api.x.com/mcp`, and users sign in with their X account (OAuth 2.0 with PKCE). The OAuth client depends on where the plugin runs:
+
+- **claude.ai:** the X Ads directory connector uses a confidential X client whose credentials Anthropic holds.
+- **Claude Code** (`claude/.mcp.json`) and **ChatGPT** (`chatgpt/mcp.json`): a public X client, with no secret.
+- **Other MCP clients:** your own X app's client ID, as described in the [X Ads MCP docs](https://docs.x.com/x-ads-api/mcp).
+
+Users of these plugins don't need their own X developer app.
 
 | Folder | What it is | Directory |
 | --- | --- | --- |
