@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://ads-api.x.com/mcp",
       "oauth": {
-        "clientId": "UVBnMUZWVXFrRUM3TlRFWi1QY0s6MTpjaQ",
+        "clientId": "SU5PNFR3V2VQQmZ1Y0tNd1hFR3k6MTpjaQ",
         "callbackPort": 8080
       }
     }
