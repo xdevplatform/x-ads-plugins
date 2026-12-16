@@ -18,7 +18,7 @@ With the plugin installed and the X Ads connector connected, Claude can:
 
 Try asking: "How did my X campaigns do last week?", "Pause my campaign called Holiday Test", or "Set up a website-traffic campaign for my latest post with a $20 daily budget."
 
-New campaigns and ad groups always start as a draft and don't spend anything. Claude spends money only after you confirm and it calls an activate tool.
+New campaigns and ad groups always start as a draft and don't spend anything until you confirm activating them. Changes you ask for on campaigns that are already running, like budget changes or new ads in an active ad group, take effect right away.
 
 ## Requirements
 
