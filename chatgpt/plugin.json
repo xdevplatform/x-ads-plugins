@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "x-ads",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Manage X ad campaigns, create ads, collect leads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X Corp.",
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "X Ads",
         "shortDescription": "Run your X ad campaigns",
-        "longDescription": "Manage your own X ad campaigns from ChatGPT with X's official X Ads connector. Advertisers and marketers can list the ads accounts they manage, build campaigns and ad groups, write and promote ad posts, upload images and videos, set targeting by location and interest, create lead forms and export the leads they collect, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft, and nothing spends money until you confirm and ChatGPT calls an activate tool. The plugin doesn't show ads in ChatGPT; it only works on the campaigns in your X ads accounts. It manages only the ads accounts your X account can access, and some features of the X Ads web interface aren't available yet. You can revoke access at any time from your X connected apps settings.",
+        "longDescription": "Manage your own X ad campaigns from ChatGPT with X's official X Ads connector. Advertisers and marketers can list the ads accounts they manage, build campaigns and ad groups, write and promote ad posts, upload images and videos, set targeting by location and interest, create lead forms and export the leads they collect, set up the X pixel for conversion tracking, and pull performance and reach stats. New campaigns and ad groups always start as a draft and don't spend money until you confirm activating them; changes you ask for on campaigns that are already running, like budget changes or new ads in an active ad group, take effect right away. The plugin doesn't show ads in ChatGPT; it only works on the campaigns in your X ads accounts. It manages only the ads accounts your X account can access, and some features of the X Ads web interface aren't available yet. You can revoke access at any time from your X connected apps settings.",
         "developerName": "X Corp.",
         "category": "Business & Operations",
         "capabilities": [
@@ -36,7 +36,7 @@
         "termsOfServiceURL": "https://x.com/en/tos",
         "defaultPrompt": [
           "How did my X ad campaigns perform over the last 7 days?",
-          "Pause my X campaigns that spent the most yesterday",
+          "Which of my X campaigns spent the most yesterday?",
           "Draft an X website-traffic campaign for my latest post"
         ],
         "brandColor": "#000000",
@@ -47,7 +47,7 @@
       "review": {
         "demo_recording_url": "https://drive.google.com/file/d/1iTxxhIrjF0hzvarRQENThCDx1NuO-4tA/view",
         "commerce": false,
-        "commerce_description": "Nothing is sold or purchased in ChatGPT, and the plugin collects no payment details. Campaigns created with this plugin spend the advertiser's existing X Ads budget, billed by X through the funding source already set up on the advertiser's own X ads account. New campaigns and ad groups are created as drafts, and spend only starts after the user explicitly confirms and ChatGPT calls activate_campaign or activate_line_item.",
+        "commerce_description": "Nothing is sold or purchased in ChatGPT, and the plugin collects no payment details. Campaigns created with this plugin spend the advertiser's existing X Ads budget, billed by X through the funding source already set up on the advertiser's own X ads account. New campaigns and ad groups are created as drafts and don't spend until the user explicitly confirms and ChatGPT calls activate_campaign or activate_line_item. Changes the user asks for on campaigns that are already running, such as budget changes or new ads in an active ad group, take effect right away.",
         "test_cases": {
           "positive": [
             {

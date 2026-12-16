@@ -8,7 +8,7 @@ Run your X advertising from ChatGPT. This plugin connects ChatGPT to X's officia
 2. Sign in with X and approve access.
 3. Ask things like "How did my X campaigns do last week?" or "Draft a website-traffic campaign for this post with a $20 daily budget."
 
-New campaigns and ad groups always start as a draft and don't spend anything. ChatGPT spends money only after you confirm and it calls an activate tool.
+New campaigns and ad groups always start as a draft and don't spend anything until you confirm activating them. Changes you ask for on campaigns that are already running, like budget changes or new ads in an active ad group, take effect right away.
 
 ## Requirements
 
