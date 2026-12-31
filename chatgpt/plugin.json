@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "x-ads",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Manage X ad campaigns, create ads, collect leads, track conversions, and pull performance stats from ChatGPT, through X's official hosted X Ads MCP server.",
   "author": {
     "name": "X Corp.",

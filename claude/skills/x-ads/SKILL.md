@@ -1,6 +1,6 @@
 ---
 name: x-ads
-description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, lead forms or leads, ad performance or spend, or wants to create, pause, or launch an ad on X.
+description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, lead forms or leads, ad performance or spend, or wants to create, pause, or launch an ad on X. For a new Sales campaign (purchases or sign-ups on a website), use x-ads-build-campaign instead.
 ---
 
 # X Ads
@@ -18,6 +18,8 @@ An ads account holds campaigns. A campaign holds line items (ad groups). A line 
 
 ## Build a new ad, in this order
 
+For a new Sales campaign (purchases or sign-ups on a website), follow the x-ads-build-campaign skill instead of this list.
+
 1. `list_funding_instruments` to pick how the campaign is paid for.
 2. `create_campaign`.
 3. `create_line_item`. Budgets and bids are in micros of the account currency (50000000 = 50.00).
@@ -34,7 +36,7 @@ To pause something that is running, set `entity_status` to `PAUSED` with `update
 
 ## Conversion campaigns
 
-For campaigns meant to drive sales or leads, a working X pixel is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. To set up or check the pixel, call `get_pixel` and follow its `next_step`; if the account has none, offer `create_pixel`. After the user tests their site, `check_pixel_events` shows whether events arrived.
+For campaigns meant to drive sales or leads, a working X pixel is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. To set up, install, test or fix the pixel and conversion events, use the `x-ads-conversion-tracking` skill: it starts from `get_pixel` (and `create_pixel` if the account has none) and confirms with `check_pixel_events`.
 
 ## Lead Gen
 
