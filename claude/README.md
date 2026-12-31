@@ -1,6 +1,6 @@
 # X Ads for Claude
 
-Run your X advertising from Claude. This plugin connects Claude to X's official hosted X Ads MCP server and adds a skill that teaches Claude how X ads are organized, the order to build them in, and when to ask before spending money.
+Run your X advertising from Claude. This plugin connects Claude to X's official hosted X Ads MCP server and adds two skills: one that teaches Claude how X ads are organized, the order to build them in, and when to ask before spending money, and one that sets up X website conversion tracking (the X pixel and its conversion events) end to end.
 
 ## What it does
 

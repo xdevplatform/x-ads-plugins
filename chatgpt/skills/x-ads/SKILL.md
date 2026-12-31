@@ -34,7 +34,7 @@ To pause something that is running, set `entity_status` to `PAUSED` with `update
 
 ## Conversion campaigns
 
-For campaigns meant to drive sales or leads, a working X pixel is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. To set up or check the pixel, call `get_pixel` and follow its `next_step`; if the account has none, offer `create_pixel`. After the user tests their site, `check_pixel_events` shows whether events arrived.
+For campaigns meant to drive sales or leads, a working X pixel is strongly recommended: without one, conversions are not tracked and delivery cannot optimize on them. To set up, install, test or fix the pixel and conversion events, use the `x-ads-conversion-tracking` skill: it starts from `get_pixel` (and `create_pixel` if the account has none) and confirms with `check_pixel_events`.
 
 ## Lead Gen
 

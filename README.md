@@ -11,10 +11,10 @@ Users of these plugins don't need their own X developer app.
 
 | Folder | What it is | Directory |
 | --- | --- | --- |
-| `claude/` | Claude plugin: `.claude-plugin/plugin.json`, `.mcp.json`, the `x-ads` skill, README, LICENSE, logo | [Anthropic directory](https://claude.com/docs/plugins/submit), plugin path `claude` |
-| `chatgpt/` | ChatGPT plugin package: `plugin.json`, `mcp.json`, the `x-ads` skill, README, LICENSE, logo and icon. Upload a ZIP of the folder's contents. | [OpenAI plugin directory](https://platform.openai.com/plugins) |
+| `claude/` | Claude plugin: `.claude-plugin/plugin.json`, `.mcp.json`, the `x-ads` and `x-ads-conversion-tracking` skills, README, LICENSE, logo | [Anthropic directory](https://claude.com/docs/plugins/submit), plugin path `claude` |
+| `chatgpt/` | ChatGPT plugin package: `plugin.json`, `mcp.json`, the `x-ads` and `x-ads-conversion-tracking` skills, README, LICENSE, logo and icon. Upload a ZIP of the folder's contents. | [OpenAI plugin directory](https://platform.openai.com/plugins) |
 
-Each folder is self-contained, and the skill text is the same in both.
+Each folder is self-contained, and the skill texts are the same in both.
 
 ## Links
 
