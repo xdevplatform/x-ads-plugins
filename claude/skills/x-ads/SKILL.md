@@ -1,6 +1,6 @@
 ---
 name: x-ads
-description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, lead forms or leads, ad performance or spend, or wants to create, pause, or launch an ad on X.
+description: Run X (Twitter) advertising. Use when the user asks about their X ads, ad accounts, campaigns, ad groups, promoted posts, budgets, bids, targeting, audiences, the X pixel or conversion tracking, lead forms or leads, ad performance or spend, or wants to create, pause, or launch an ad on X. For a new Sales campaign (purchases or sign-ups on a website), use x-ads-build-campaign instead.
 ---
 
 # X Ads
@@ -17,6 +17,8 @@ An ads account holds campaigns. A campaign holds line items (ad groups). A line 
 2. Get other IDs from the matching list or create tool (`list_campaigns`, `list_line_items`, `list_promoted_posts`, `list_funding_instruments`, `list_account_posts`).
 
 ## Build a new ad, in this order
+
+For a new Sales campaign (purchases or sign-ups on a website), follow the x-ads-build-campaign skill instead of this list.
 
 1. `list_funding_instruments` to pick how the campaign is paid for.
 2. `create_campaign`.

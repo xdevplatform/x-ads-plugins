@@ -1,6 +1,6 @@
 # X Ads for ChatGPT
 
-Run your X advertising from ChatGPT. This plugin connects ChatGPT to X's official hosted X Ads MCP server at `https://ads-api.x.com/mcp` and adds two skills: one that teaches ChatGPT how X ads are organized, the order to build them in, and when to ask before spending money, and one that sets up X website conversion tracking (the X pixel and its conversion events) end to end.
+Run your X advertising from ChatGPT. This plugin connects ChatGPT to X's official hosted X Ads MCP server at `https://ads-api.x.com/mcp` and adds three skills: one that teaches ChatGPT how X ads are organized, the order to build them in, and when to ask before spending money; one that builds a Sales campaign step by step the way Ads Manager does; and one that sets up X website conversion tracking (the X pixel and its conversion events) end to end.
 
 ## Use it
 
