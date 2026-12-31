@@ -43,6 +43,7 @@ Conversion event. Don't ask whether they have a pixel:
 1. `get_pixel`; if there's no pixel, `create_pixel`, then `get_pixel` again.
 2. `list_web_event_tags`, every page. List the events as its description orders them, each with its status, even if they named one. Suggest their sale event, else the first; with exactly one, use it.
 3. If none fits, create only the sale event (`create_web_event_tag`, with `get_pixel`'s arguments). On a Shopify, WordPress or Google Tag Manager site, create none and use that platform's event.
+4. If the account had no pixel, or the chosen event has never fired or is dormant, keep building. Installing and testing the pixel is the x-ads-conversion-tracking skill's job, not this one's: hand off to it as the review note says.
 
 ## 3. Ad
 
@@ -63,7 +64,7 @@ Then show the review: headings Funding source, Campaign, each Ad group, then its
 - Ad group: Daily budget, Total budget, Start, End, Goal, Bidding, Pay by, Pacing, Gender, Age, Location, Placements, other targeting, Optimized Targeting, Conversion event with status ("Purchase, never fired yet").
 - Ad: Handle, Text, Media, Who can reply, Website URL, Headline, Call to action, URL tracking.
 
-If the event never fired or is dormant, add one short note without IDs: sales aren't counted and X can't optimize for them until the pixel is on the site; on Shopify, WordPress or Google Tag Manager give that platform's link from `get_pixel`. Offer to set it up with the x-ads-conversion-tracking skill, or give the base and event code if they ask. Then ask whether to launch in one short sentence and stop.
+If there was no pixel or the event never fired or is dormant, add one short note without IDs: sales aren't counted and X can't optimize for them until the pixel is on the site; on Shopify, WordPress or Google Tag Manager give that platform's link from `get_pixel`. Offer to set it up next with the x-ads-conversion-tracking skill. When they accept, before or after launch, load and follow x-ads-conversion-tracking for the install and test; don't do them from this skill. Give the base and event code here only if they ask for it. Then ask whether to launch in one short sentence and stop.
 
 - Yes: `activate_campaign`, then `activate_line_item` per ad group; say ads are reviewed before serving. Refused for payment: add or re-authorize a card in Ads Manager.
 - A change: edit the draft, show the review, ask again.
